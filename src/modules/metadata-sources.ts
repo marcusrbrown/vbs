@@ -7,6 +7,8 @@
  */
 
 import type {
+  ApiHealthStatus,
+  ApiUsageAnalytics,
   EpisodeMetadata,
   MetadataSourceConfig,
   MetadataSourceEvents,
@@ -25,17 +27,6 @@ interface TokenBucket {
   capacity: number
   refillRate: number
   lastRefill: number
-}
-
-/**
- * API health monitoring data.
- */
-interface ApiHealthStatus {
-  isHealthy: boolean
-  lastSuccessful: number
-  consecutiveFailures: number
-  nextRetryTime: number
-  responseTimeMs: number
 }
 
 /**
@@ -1148,7 +1139,7 @@ export const createMetadataSources = (config: MetadataSourceConfig): MetadataSou
   /**
    * Get API usage analytics for quota management.
    */
-  const getUsageAnalytics = () => {
+  const getUsageAnalytics = (): ApiUsageAnalytics => {
     const totalRequests = Array.from(usageAnalytics.requestCounts.values()).reduce(
       (sum, count) => sum + count,
       0,
