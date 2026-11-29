@@ -3784,6 +3784,46 @@ export interface MetadataSourceEvents extends EventMap {
 }
 
 /**
+ * API health monitoring data for a single metadata source.
+ */
+export interface ApiHealthStatus {
+  isHealthy: boolean
+  lastSuccessful: number
+  consecutiveFailures: number
+  nextRetryTime: number
+  responseTimeMs: number
+}
+
+/**
+ * Quota usage for a single metadata source.
+ */
+export interface ApiQuotaUsage {
+  used: number
+  limit: number
+  remaining: number
+}
+
+/**
+ * Aggregated API usage analytics for quota management.
+ */
+export interface ApiUsageAnalytics {
+  totalRequests: number
+  requestsBySource: Map<string, number>
+  averageResponseTime: number
+  cacheHitRate: number
+  errorRate: number
+  totalErrors: number
+  cacheHits: number
+  cacheMisses: number
+  hoursSinceReset: number
+  requestsPerHour: number
+  quota: {
+    tmdb: ApiQuotaUsage
+    memoryAlpha: ApiQuotaUsage
+  }
+}
+
+/**
  * Public API interface for MetadataSource factory instances.
  */
 export interface MetadataSourceInstance {
@@ -3792,9 +3832,9 @@ export interface MetadataSourceInstance {
   /** Enrich multiple episodes in batch for optimized API usage (TASK-028) */
   enrichEpisodeBatch: (episodeIds: string[]) => Promise<Map<string, EpisodeMetadata | null>>
   /** Get health status for all sources */
-  getHealthStatus: () => Record<string, any>
+  getHealthStatus: () => Record<string, ApiHealthStatus>
   /** Get API usage analytics for quota management */
-  getUsageAnalytics: () => any
+  getUsageAnalytics: () => ApiUsageAnalytics
   /** Clear cached responses */
   clearCache: () => void
   /** Reset usage analytics (typically called at start of new quota period) */
