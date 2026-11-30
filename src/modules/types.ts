@@ -2091,7 +2091,7 @@ export interface PipelineConfig<TInput, TOutput> {
   /** Optional validation function to check input before processing */
   validate?: (input: TInput) => boolean
   /** Array of transformation steps to apply in order */
-  steps: PipelineStep<any, any>[]
+  steps: PipelineStep<never, unknown>[]
   /** Optional side effect function called with the final output */
   onComplete?: (output: TOutput) => void
   /** Optional error handler for pipeline failures */

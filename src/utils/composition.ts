@@ -370,7 +370,10 @@ export function createPipeline<TInput, TOutput>(
       }
 
       // Apply all transformation steps using reduce
-      const result = config.steps.reduce((acc, step) => step(acc), input as unknown) as TOutput
+      const result = config.steps.reduce<unknown>(
+        (acc, step) => step(acc as never),
+        input,
+      ) as TOutput
 
       // Execute completion callback if provided
       if (config.onComplete) {
@@ -881,7 +884,10 @@ export function createEventAwarePipeline<TInput, TOutput, TEventMap extends Even
       }
 
       // Apply all transformation steps using reduce
-      const result = config.steps.reduce((acc, step) => step(acc), input as unknown) as TOutput
+      const result = config.steps.reduce<unknown>(
+        (acc, step) => step(acc as never),
+        input,
+      ) as TOutput
 
       // Emit pipeline success event if configured
       if (config.onSuccessEvent && config.createSuccessPayload) {
