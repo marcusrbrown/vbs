@@ -2880,6 +2880,15 @@ export const starTrekData = [
           },
         ],
       },
+      {
+        id: 'snw_103516_s5',
+        title: 'Star Trek: Strange New Worlds Season 5',
+        type: 'series',
+        year: 'TBD',
+        stardate: '~5.1-5.undefined',
+        episodes: 0,
+        notes: '',
+      },
     ],
   },
   {
