@@ -2692,7 +2692,7 @@ export interface DebugConfig {
   /** Enable value inspection at each step */
   enableInspection?: boolean
   /** Custom logger function (defaults to console.warn) */
-  logger?: (message: string, data?: any) => void
+  logger?: (message: string, data?: unknown) => void
   /** Label for the composition chain */
   label?: string
 }
@@ -2891,7 +2891,7 @@ export function createDebugPipe(config: DebugConfig = {}) {
  */
 export function debugTap<T>(
   label: string,
-  config: {depth?: number; logger?: (message: string, data?: any) => void} = {},
+  config: {depth?: number; logger?: (message: string, data?: unknown) => void} = {},
 ): UnaryFunction<T, T> {
   const logger = config.logger ?? console.warn
   const depth = config.depth ?? 1
