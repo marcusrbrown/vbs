@@ -626,5 +626,6 @@ jobs:
               || 'working-dir'
             }}
           opencode-config: ${{ secrets.OPENCODE_CONFIG }}
+          systematic-config: ${{ vars.FRO_BOT_SYSTEMATIC_CONFIG }}
           prompt: ${{ env.PROMPT }}
           timeout: 0
