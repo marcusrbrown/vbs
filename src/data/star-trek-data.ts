@@ -2880,6 +2880,15 @@ export const starTrekData = [
           },
         ],
       },
+      {
+        id: 'snw_103516_s5',
+        title: 'Star Trek: Strange New Worlds Season 5',
+        type: 'series',
+        year: 'TBD',
+        stardate: '~5.1-5.undefined',
+        episodes: 0,
+        notes: '',
+      },
     ],
   },
   {
@@ -10549,8 +10558,8 @@ export const starTrekData = [
         title: 'Star Trek: Voyager Season 7',
         type: 'series',
         year: '2000',
-        stardate: '~7.1-7.25',
-        episodes: 25,
+        stardate: '~7.1-7.24',
+        episodes: 24,
         notes:
           'Capt. Janeway leads the Voyager in a fight against the Borg, delves into political infighting, escapes a void and finally makes her way back home.',
         episodeData: [
@@ -10660,35 +10669,22 @@ export const starTrekData = [
           },
           {
             id: 'voy_s7_e09_1855',
-            title: 'Flesh and Blood (1)',
+            title: 'Flesh and Blood',
             season: 7,
             episode: 9,
             airDate: '2000-11-29',
             stardate: 'None',
             synopsis:
-              'Stardate: 54337.5 - Voyager answers a distress call from a Hirogen outpost – only to find carnage caused by holographic technology that Captain Janeway has given them.',
+              "Stardate: 54337.5 - Voyager answers a distress call from a Hirogen outpost – only to find carnage caused by holographic technology that Captain Janeway has given them.\n\nStardate: 54337.5 - Voyager secretly trails two Hirogen ships in pursuit of the renegade hologram ship. Iden, the band's self-appointed leader, begins showing signs of delusional behaviour when he considers himself as the 'saviour of his people', and believes that his people will worship him as a God in their new settlement. With Voyager and the Hirogen ships trailing close behind, the Doctor and Torres must find a way to disable the ships and the holograms before they come under attack from the Hirogen, and before Iden can execute his plan.",
             plotPoints: [],
             guestStars: [],
             connections: [],
           },
           {
             id: 'voy_s7_e10_1855',
-            title: 'Flesh and Blood (2)',
-            season: 7,
-            episode: 10,
-            airDate: '2000-11-29',
-            stardate: 'None',
-            synopsis:
-              "Stardate: 54337.5 - Voyager secretly trails two Hirogen ships in pursuit of the renegade hologram ship. Iden, the band's self-appointed leader, begins showing signs of delusional behaviour when he considers himself as the 'saviour of his people', and believes that his people will worship him as a God in their new settlement. With Voyager and the Hirogen ships trailing close behind, the Doctor and Torres must find a way to disable the ships and the holograms before they come under attack from the Hirogen, and before Iden can execute his plan.",
-            plotPoints: [],
-            guestStars: [],
-            connections: [],
-          },
-          {
-            id: 'voy_s7_e11_1855',
             title: 'Shattered',
             season: 7,
-            episode: 11,
+            episode: 10,
             airDate: '2001-01-17',
             stardate: 'None',
             synopsis:
@@ -10698,10 +10694,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e12_1855',
+            id: 'voy_s7_e11_1855',
             title: 'Lineage',
             season: 7,
-            episode: 12,
+            episode: 11,
             airDate: '2001-01-24',
             stardate: 'None',
             synopsis:
@@ -10711,10 +10707,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e13_1855',
+            id: 'voy_s7_e12_1855',
             title: 'Repentance',
             season: 7,
-            episode: 13,
+            episode: 12,
             airDate: '2001-01-31',
             stardate: 'None',
             synopsis:
@@ -10724,10 +10720,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e14_1855',
+            id: 'voy_s7_e13_1855',
             title: 'Prophecy',
             season: 7,
-            episode: 14,
+            episode: 13,
             airDate: '2001-02-07',
             stardate: 'None',
             synopsis:
@@ -10737,10 +10733,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e15_1855',
+            id: 'voy_s7_e14_1855',
             title: 'The Void',
             season: 7,
-            episode: 15,
+            episode: 14,
             airDate: '2001-02-14',
             stardate: 'None',
             synopsis:
@@ -10750,10 +10746,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e16_1855',
+            id: 'voy_s7_e15_1855',
             title: 'Workforce (1)',
             season: 7,
-            episode: 16,
+            episode: 15,
             airDate: '2001-02-21',
             stardate: 'None',
             synopsis:
@@ -10763,10 +10759,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e17_1855',
+            id: 'voy_s7_e16_1855',
             title: 'Workforce (2)',
             season: 7,
-            episode: 17,
+            episode: 16,
             airDate: '2001-02-28',
             stardate: 'None',
             synopsis:
@@ -10776,10 +10772,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e18_1855',
+            id: 'voy_s7_e17_1855',
             title: 'Human Error',
             season: 7,
-            episode: 18,
+            episode: 17,
             airDate: '2001-03-07',
             stardate: 'None',
             synopsis:
@@ -10789,10 +10785,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e19_1855',
+            id: 'voy_s7_e18_1855',
             title: 'Q2',
             season: 7,
-            episode: 19,
+            episode: 18,
             airDate: '2001-04-11',
             stardate: 'None',
             synopsis:
@@ -10802,10 +10798,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e20_1855',
+            id: 'voy_s7_e19_1855',
             title: 'Author, Author',
             season: 7,
-            episode: 20,
+            episode: 19,
             airDate: '2001-04-18',
             stardate: 'None',
             synopsis:
@@ -10815,10 +10811,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e21_1855',
+            id: 'voy_s7_e20_1855',
             title: 'Friendship One',
             season: 7,
-            episode: 21,
+            episode: 20,
             airDate: '2001-04-25',
             stardate: 'None',
             synopsis:
@@ -10828,10 +10824,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e22_1855',
+            id: 'voy_s7_e21_1855',
             title: 'Natural Law',
             season: 7,
-            episode: 22,
+            episode: 21,
             airDate: '2001-05-02',
             stardate: 'None',
             synopsis:
@@ -10841,10 +10837,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e23_1855',
+            id: 'voy_s7_e22_1855',
             title: 'Homestead',
             season: 7,
-            episode: 23,
+            episode: 22,
             airDate: '2001-05-09',
             stardate: 'None',
             synopsis:
@@ -10854,10 +10850,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e24_1855',
+            id: 'voy_s7_e23_1855',
             title: 'Renaissance Man',
             season: 7,
-            episode: 24,
+            episode: 23,
             airDate: '2001-05-16',
             stardate: 'None',
             synopsis:
@@ -10867,10 +10863,10 @@ export const starTrekData = [
             connections: [],
           },
           {
-            id: 'voy_s7_e25_1855',
+            id: 'voy_s7_e24_1855',
             title: 'Endgame',
             season: 7,
-            episode: 25,
+            episode: 24,
             airDate: '2001-05-23',
             stardate: 'None',
             synopsis:
