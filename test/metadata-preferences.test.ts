@@ -528,4 +528,26 @@ describe('createMetadataPreferences', () => {
       expect(usageControlsContainer).toBeDefined()
     })
   })
+
+  describe('Feedback Dismissal', () => {
+    it('should hide feedback when the close button is clicked', () => {
+      const preferences = createMetadataPreferences({
+        container,
+        debugPanel: mockDebugPanel,
+        preferences: mockPreferences,
+      })
+
+      preferences.render()
+      preferences.showFeedback('Saved', 'success')
+
+      const feedback = container.querySelector('[data-feedback-container]') as HTMLElement
+      const closeButton = feedback.querySelector('.feedback-close') as HTMLButtonElement
+      expect(closeButton).not.toBeNull()
+      expect(closeButton.hasAttribute('onclick')).toBe(false)
+
+      closeButton.click()
+
+      expect(feedback.classList.contains('hidden')).toBe(true)
+    })
+  })
 })
