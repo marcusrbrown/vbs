@@ -12,6 +12,7 @@
 
 import type {EventEmitterInstance} from '../modules/events.js'
 import type {
+  EraProgress,
   EventMap,
   EventPipelineConfig,
   FilterState,
@@ -499,7 +500,7 @@ export function createProgressPipeline(
           }
         }),
       // Step 2: Calculate overall progress
-      (eraProgress: any[]) => {
+      (eraProgress: EraProgress[]) => {
         const totalItems = allEras.reduce((sum, era) => sum + era.items.length, 0)
         const completedItems = eraProgress.reduce((sum, era) => sum + era.completed, 0)
         const percentage = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0
