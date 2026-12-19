@@ -434,7 +434,6 @@ export const createMetadataPreferences = (
         type="button"
         class="feedback-close"
         aria-label="Dismiss feedback"
-        onclick="this.parentElement.classList.add('hidden')"
       >
         ✕
       </button>
@@ -444,6 +443,13 @@ export const createMetadataPreferences = (
       elements.feedbackContainer?.classList.remove('visible')
       elements.feedbackContainer?.classList.add('hidden')
     }, 5000)
+  }
+
+  const handleFeedbackClick = (event: Event): void => {
+    const target = event.target
+    if (target instanceof Element && target.closest('.feedback-close')) {
+      elements.feedbackContainer?.classList.add('hidden')
+    }
   }
 
   const handleSingleRefresh = withSyncErrorHandling(async (): Promise<void> => {
@@ -1049,6 +1055,9 @@ export const createMetadataPreferences = (
     // Cancel operation
     elements.cancelButton?.addEventListener('click', handleCancel)
 
+    // Dismiss feedback (delegated, the close button is re-rendered per message)
+    elements.feedbackContainer?.addEventListener('click', handleFeedbackClick)
+
     // Listen to debug panel events for progress updates
     debugPanel.on('bulk-refresh-started', (data: {totalCount: number}) => {
       updateProgress(0, data.totalCount, 0, 0)
@@ -1204,6 +1213,8 @@ export const createMetadataPreferences = (
     isRefreshing = false
     currentOperation = null
     progressData = null
+
+    elements.feedbackContainer?.removeEventListener('click', handleFeedbackClick)
 
     // Clean up usage controls
     if (usageControls) {
