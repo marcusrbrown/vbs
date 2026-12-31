@@ -152,14 +152,15 @@ export const createEpisodeTracker = (): EpisodeTrackerInstance => {
     },
 
     toggleEpisode: (episodeId: string): void => {
-      // Find episode details for event emission
-      const allEpisodes = pipe(
+      // Find episode details and the owning series item for event emission
+      const owningItem = pipe(
         starTrekData,
         (eras: StarTrekEra[]) => eras.flatMap(era => era.items),
-        (items: StarTrekItem[]) => items.flatMap(item => item.episodeData || []),
+        (items: StarTrekItem[]) =>
+          items.find(item => item.episodeData?.some(ep => ep.id === episodeId) === true),
       )
 
-      const episode = allEpisodes.find(ep => ep.id === episodeId)
+      const episode = owningItem?.episodeData?.find(ep => ep.id === episodeId)
       const isWatched = watchedEpisodes.includes(episodeId)
       const newWatchedState = !isWatched
 
@@ -169,11 +170,11 @@ export const createEpisodeTracker = (): EpisodeTrackerInstance => {
         watchedEpisodes.push(episodeId)
       }
 
-      if (episode) {
+      if (episode && owningItem) {
         eventEmitter.emit('episode-toggle', {
           episodeId,
           isWatched: newWatchedState,
-          seriesId: episode.id.replace(/_e\d+$/, ''), // Extract series from episode ID
+          seriesId: owningItem.id,
           season: episode.season,
           episode: episode.episode,
         })
