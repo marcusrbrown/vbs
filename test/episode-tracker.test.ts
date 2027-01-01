@@ -90,9 +90,28 @@ describe('EpisodeTracker', () => {
         expect.objectContaining({
           episodeId: firstEpisode.id,
           isWatched: true,
+          seriesId: series.id,
           season: firstEpisode.season,
           episode: firstEpisode.episode,
         }),
+      )
+    })
+
+    it('should emit the owning series id even when episode ids carry a numeric suffix', () => {
+      const suffixedItem = seriesWithEpisodes.find(item =>
+        item.episodeData?.some(episode => !/_e\d+$/.test(episode.id)),
+      )
+      const suffixedEpisode = suffixedItem?.episodeData?.find(episode => !/_e\d+$/.test(episode.id))
+      if (suffixedItem === undefined || suffixedEpisode === undefined) {
+        throw new Error('Test dataset must contain an episode id with a numeric suffix')
+      }
+      const listener = vi.fn()
+      tracker.on('episode-toggle', listener)
+
+      tracker.toggleEpisode(suffixedEpisode.id)
+
+      expect(listener).toHaveBeenCalledWith(
+        expect.objectContaining({episodeId: suffixedEpisode.id, seriesId: suffixedItem.id}),
       )
     })
 
