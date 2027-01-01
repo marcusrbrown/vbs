@@ -130,10 +130,10 @@ env:
     never from whatever ref the run checked out.
 
     CONTINUITY (read before acting)
-    1. Read the previous daily report: the most recent issue whose title
-       starts with "Daily Fro Bot Report —" (open or closed). If none
-       exists, read the newest "Daily Autohealing Report" and "Daily
-       Maintenance Report" issues instead.
+    1. Read the previous daily report: the most recent report (as defined
+       under OUTPUT) titled "Daily Fro Bot Report — YYYY-MM-DD (UTC)" (open
+       or closed). If none exists, read the newest "Daily Autohealing Report"
+       and "Daily Maintenance Report" reports instead.
     2. Carry forward every unresolved item from its "Tasks for Agents"
        and "Needs Human Attention" sections. Mark items new since the
        previous report with ★ and items resolved since then with ✅.
@@ -449,19 +449,28 @@ env:
     this run. The branch-pr delivery mode covers only code fixes; never
     commit the report to the repository or open a PR for it.
     Maintain exactly one open daily report. Follow this order so the run
-    is idempotent even if it overlaps another run:
-    1. Search open issues whose exact title is
+    is idempotent even if it overlaps another run.
+
+    A report is an issue that `fro-bot` opened and whose whole title is
+    "Daily Fro Bot Report — YYYY-MM-DD (UTC)" with a real date, or a legacy
+    title: the perpetual "Daily Autohealing Report" (#563), the perpetual
+    "Daily Maintenance Report" (#429), or a dated "Daily Autohealing Report —
+    YYYY-MM-DD (UTC)" or "Daily Maintenance Report — YYYY-MM-DD". A title
+    that only starts with or resembles these is not a report. The same title
+    from any other author is not a report: never edit, reopen, read as a
+    report, copy, link or close it. Find reports with
+    `gh issue list --author fro-bot --state all --limit 1000 --json number,title,state,createdAt,author`
+    and check each title and author yourself.
+
+    1. Find the open reports titled exactly
        "Daily Fro Bot Report — YYYY-MM-DD (UTC)" for today's UTC date.
     2. If one or more exist, pick the LOWEST issue number as canonical and
        edit its body in place. If none exist, create it.
-    3. Close every OTHER open issue whose title starts with "Daily Fro Bot
-       Report —" (older dates and same-day duplicates), plus any open
-       legacy report issue — the perpetual "Daily Autohealing Report"
-       (#563), the perpetual "Daily Maintenance Report" (#429), and any
-       dated "Daily Autohealing Report — YYYY-MM-DD (UTC)" or "Daily
-       Maintenance Report — YYYY-MM-DD" issue — each with a one-line
-       closing comment linking the canonical report.
-    There must be exactly one open daily report when the run finishes.
+    3. Read the canonical report back. Only when it holds the new report,
+       close every OTHER open report (older dates, legacy titles and same-day
+       duplicates), each with a one-line closing comment linking the canonical
+       report. If the write failed, close nothing.
+    There must be exactly one open daily report after a successful write.
     Never close the canonical issue you just selected.
 
     The issue body MUST use this structure. Write "None" for empty
